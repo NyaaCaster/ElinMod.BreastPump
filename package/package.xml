@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>BreastPump</title>
+  <id>nyaacaster.breastpump</id>
+  <author>NyaaCaster</author>
+  <version>0.23.362.1</version>
+  <tags>Item</tags>
+  <visibility>Public</visibility>
+  <description>提供一个自动采集奶的设备，制作配方可在驯兽师处购买。</description>
+</Meta>
