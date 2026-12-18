@@ -142,6 +142,8 @@ BrothelBusiness 的 `BrothelMerchant` 可参考配方书生成、商店库存插
 - 2026-12-18：`package/package.xml` 可解析，`SourceLocalization.json` 可解析，`Source.xlsx` 的 `Thing` 工作表含有 Thing `990008` 数据行，资源文件位于 `package/Texture/990008.png`。
 - 2026-12-18：首次游戏内测试发现 Thing 行误放在源表第 3 行，游戏将其作为默认值行读取，导致 `990008` 未加入 Thing 数据并使配方书显示随机物品名称。已按 BrothelBusiness 的游戏源表模板插入第 3 行默认数据，将榨乳机行移至第 4 行，并确认布局和数据 ID。
 - 2026-12-18：按用户要求将 `package/` 内文件部署到 `G:\SteamLibrary\steamapps\common\Elin\Package\Mod_BreastPump`。更新后的 `Source.xlsx` 已重新部署且开发包与部署副本 SHA-256 相同。游戏需重启后重新载入源表，随后验证物品名和商店配方书显示。
+- 2026-12-18：按 BrothelBusiness 发布材料标准新增 `.docs/workshop/schinese.txt`、`english.txt`、`japanese.txt` 三语 Workshop 说明，并新增 `package/preview.jpg`。预览图为 1024×1024 RGB JPEG，沿用图标、金色边框、中心装饰和底部双行标题布局，底部改用农场色田地与木栅栏装饰，标题文字为 `BreastPump` 与 `搾乳機`。
+- 2026-12-18：已发布 Steam Workshop，PublishedFileId `3857991985`，App ID `2135150`，公开状态为 Public，metadata 为 `nyaacaster.breastpump`，标签为 `Item`。已通过英文、日文（`japanese`）和简体中文（`schinese`）三语更新，并添加内容描述符 `k_EUGCContentDescriptor_GratuitousSexualContent`。
 
 ## 验收标准
 
