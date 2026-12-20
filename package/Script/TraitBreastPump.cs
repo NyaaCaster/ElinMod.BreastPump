@@ -169,3 +169,48 @@ internal static class BreastPumpUnrestrainPatch
         __instance.Chara?.ChooseNewGoal();
     }
 }
+
+[HarmonyPatch(typeof(Zone), nameof(Zone.AddGlobalCharasOnActivate))]
+internal static class BreastPumpZoneActivationPatch
+{
+    private static void Postfix()
+    {
+        try
+        {
+            if (EClass._map?.things == null)
+            {
+                return;
+            }
+
+            foreach (Thing thing in EClass._map.things)
+            {
+                if (!(thing?.trait is TraitBreastPump pump) || pump.owner == null)
+                {
+                    continue;
+                }
+
+                int targetUid = pump.owner.c_uidRefCard;
+                if (targetUid == 0)
+                {
+                    continue;
+                }
+
+                Chara target = BreastPumpLogic.FindChara(targetUid);
+                if (target == null || target.currentZone != EClass.pc.currentZone)
+                {
+                    continue;
+                }
+
+                if (!target.isRestrained)
+                {
+                    target.isRestrained = true;
+                    Debug.Log("[BreastPump] Restored restraint after zone activation for UID " + target.uid + ".");
+                }
+            }
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogError("[BreastPump] Failed to restore restraints after zone activation: " + exception);
+        }
+    }
+}
