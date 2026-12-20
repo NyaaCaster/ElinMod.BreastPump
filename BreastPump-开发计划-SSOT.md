@@ -17,7 +17,7 @@
 
 | 字段 | 定义 |
 | --- | --- |
-| Thing ID | `990008` |
+| Thing ID | `nyaa_thing_breastpump` |
 | 中文名 | 榨乳机 |
 | 英文名 | Breast Pump |
 | 日文名 | 搾乳機 |
@@ -30,7 +30,7 @@
 | 容器尺寸 | 2×2，共 4 格 |
 | 容器样式 | `crate` |
 
-图像源文件原位于项目根目录 `BreastPump.png`，实际开发开始时已移动并重命名为 `package/Texture/990008.png`，PNG 为 64×64 RGBA。此图像是榨乳机独立资源，不生成同名 `.pref`。源表引用 `@obj`，不要将文件放入 `.ref` 或游戏安装目录。
+图像源文件原位于项目根目录 `BreastPump.png`，实际开发开始时已移动并重命名为 `package/Texture/nyaa_thing_breastpump.png`，PNG 为 64×64 RGBA。此图像是榨乳机独立资源，不生成同名 `.pref`。源表引用 `@obj`，不要将文件放入 `.ref` 或游戏安装目录。
 
 源表的基础数值沿用蜂箱 `beehive` 行的 sort `100`、value `6000`、LV `30`、HP `100`、weight `15000` 和 range `1`，默认材料使用 `iron`。配方制作设备设为 `workbench`。这些值是原设计未指定字段的实现基准。
 
@@ -90,7 +90,7 @@ N = 2500 - floor(sqrt(policyLevel × 100))
 
 ## 制作配方与商店
 
-配方产物为榨乳机 `990008`。材料与数量如下：
+配方产物为榨乳机 `nyaa_thing_breastpump`。材料与数量如下：
 
 | 材料 | 游戏 Thing ID | 数量 |
 | --- | --- | ---: |
@@ -112,7 +112,7 @@ BrothelBusiness 的 `BrothelMerchant` 可参考配方书生成、商店库存插
 
 | 参数 | 固定值 |
 | --- | --- |
-| Thing ID | `990008` |
+| Thing ID | `nyaa_thing_breastpump` |
 | 自定义 Trait | `TraitBreastPump` |
 | 容器宽×高 | `2×2` |
 | 容器样式 | `crate` |
@@ -124,12 +124,12 @@ BrothelBusiness 的 `BrothelMerchant` 可参考配方书生成、商店库存插
 | 配方基础售价 | `100` 奥伦 |
 | 配方商人 | `merchant_pet` |
 | 阴影索引 | `idShadow = 0` |
-| 图像资源目标路径 | `package/Texture/990008.png` |
+| 图像资源目标路径 | `package/Texture/nyaa_thing_breastpump.png` |
 
 ## 实施顺序
 
 1. [x] 建立 `package/package.xml`，写入标题、ID、作者和兼容版本 `0.23.362.1`。
-2. [x] 将图像移动并重命名为 `package/Texture/990008.png`，确认 RGBA 透明通道。
+2. [x] 将图像移动并重命名为 `package/Texture/nyaa_thing_breastpump.png`，确认 RGBA 透明通道。
 3. [x] 新增 Thing 源表行和中文、英文、日文名称及描述，设置 `BreastPump`、`@obj`、4 格容量、`crate` 库存样式和默认阴影索引 0。
 4. [x] 实现并注册自定义 Trait，完成容器打开、拘束、解除、训练禁用和设备移除时自动解除。
 5. [x] 实现每日四个时点的独立产奶判定、容器接收、满载掉落、UID 恢复和重复事件保护。
@@ -147,7 +147,7 @@ BrothelBusiness 的 `BrothelMerchant` 可参考配方书生成、商店库存插
 
 ## 验收标准
 
-- 游戏版本 `0.23.362.1` 能识别并加载 Mod，Thing `990008` 可生成，图像显示正确且使用 `idShadow=0`。
+- 游戏版本 `0.23.362.1` 能识别并加载 Mod，Thing `nyaa_thing_breastpump` 可生成，图像显示正确且使用 `idShadow=0`。
 - 容器显示 2×2 四格，能打开、取放奶，不能误收拘束单位。
 - 符合原版 `ActRestrain` 条件的居民或家畜可以拘束。目标不能移动，显示拘束动画，且不出现训练选项。
 - 中键菜单可解除拘束。解除后单位恢复 AI。正常卸下、破坏设备均自动解除拘束。

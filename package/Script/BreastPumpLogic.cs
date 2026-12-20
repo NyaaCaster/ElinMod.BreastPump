@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
@@ -8,7 +9,99 @@ internal static class BreastPumpLogic
     private const string LastSettlementKey = "BreastPump.LastSettlement";
     private const int BreedingPolicyId = 2827;
     private const int ProbabilityBase = 2500;
-    private const string RecipeId = "990008";
+    internal const string LegacyThingId = "990008";
+    internal const string RecipeId = "nyaa_thing_breastpump";
+
+    internal static bool TryMigrateCard(Card card)
+    {
+        if (card == null)
+        {
+            return false;
+        }
+
+        bool migrated = false;
+        if (card.id == LegacyThingId)
+        {
+            card.id = RecipeId;
+            migrated = true;
+        }
+
+        if (card.id == "rp_random" && card.GetStr(53) == LegacyThingId)
+        {
+            card.SetStr(53, RecipeId);
+            migrated = true;
+        }
+
+        if (card.GetStr("custom_content_id") == "Thing/" + LegacyThingId)
+        {
+            card.SetStr("custom_content_id", "Thing/" + RecipeId);
+            migrated = true;
+        }
+
+        return migrated;
+    }
+
+    internal static int MigrateRecipeReferences()
+    {
+        Player player = EClass.game?.player;
+        RecipeManager recipes = player?.recipes;
+        if (recipes == null)
+        {
+            return 0;
+        }
+
+        int migrated = 0;
+        migrated += MigrateDictionaryKey(recipes.knownRecipes);
+        migrated += MigrateSet(recipes.knownIngredients);
+        migrated += MigrateSet(recipes.craftedRecipes);
+        migrated += MigrateSet(recipes.hoveredRecipes);
+        migrated += MigrateSet(recipes.newRecipes);
+        migrated += MigrateDictionaryKey(recipes.lastIngredients);
+
+        if (player.lastRecipes != null)
+        {
+            if (player.lastRecipes.TryGetValue(LegacyThingId, out string lastRecipe))
+            {
+                player.lastRecipes.Remove(LegacyThingId);
+                player.lastRecipes[RecipeId] = lastRecipe == LegacyThingId ? RecipeId : lastRecipe;
+                migrated++;
+            }
+
+            foreach (string key in player.lastRecipes.Keys.ToArray())
+            {
+                if (player.lastRecipes[key] == LegacyThingId)
+                {
+                    player.lastRecipes[key] = RecipeId;
+                    migrated++;
+                }
+            }
+        }
+
+        return migrated;
+    }
+
+    private static int MigrateDictionaryKey<T>(IDictionary<string, T> values)
+    {
+        if (values == null || !values.TryGetValue(LegacyThingId, out T value))
+        {
+            return 0;
+        }
+
+        values.Remove(LegacyThingId);
+        values[RecipeId] = value;
+        return 1;
+    }
+
+    private static int MigrateSet(HashSet<string> values)
+    {
+        if (values == null || !values.Remove(LegacyThingId))
+        {
+            return 0;
+        }
+
+        values.Add(RecipeId);
+        return 1;
+    }
 
     internal static Chara FindChara(int uid)
     {
@@ -190,6 +283,45 @@ internal static class BreastPumpLogic
         if (EClass._zone != null && pump.owner.pos != null)
         {
             EClass._zone.AddCard(milk, pump.owner.pos);
+        }
+    }
+}
+
+[HarmonyPatch(typeof(Card), "_OnDeserialized")]
+internal static class BreastPumpCardIdMigrationPatch
+{
+    private static void Prefix(Card __instance)
+    {
+        try
+        {
+            if (BreastPumpLogic.TryMigrateCard(__instance))
+            {
+                Debug.Log("[BreastPump] Migrated a legacy card reference 990008 -> nyaa_thing_breastpump.");
+            }
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError("[BreastPump] Card ID migration failed: " + exception);
+        }
+    }
+}
+
+[HarmonyPatch(typeof(Game), nameof(Game.Load), new[] { typeof(string), typeof(bool) })]
+internal static class BreastPumpRecipeIdMigrationPatch
+{
+    private static void Postfix()
+    {
+        try
+        {
+            int migrated = BreastPumpLogic.MigrateRecipeReferences();
+            if (migrated > 0)
+            {
+                Debug.Log("[BreastPump] Migrated " + migrated + " legacy recipe references 990008 -> nyaa_thing_breastpump.");
+            }
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError("[BreastPump] Recipe ID migration failed: " + exception);
         }
     }
 }

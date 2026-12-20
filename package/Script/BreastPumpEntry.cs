@@ -27,6 +27,14 @@ internal static class BreastPumpEntry
             harmony = new Harmony(HarmonyId);
             RegisterCustomTraits();
             harmony.PatchAll(Assembly.GetExecutingAssembly());
+            if (EClass.game != null && EClass.game.player != null)
+            {
+                int migrated = BreastPumpLogic.MigrateRecipeReferences();
+                if (migrated > 0)
+                {
+                    Debug.Log("[BreastPump] Migrated " + migrated + " legacy recipe references during script load.");
+                }
+            }
             Debug.Log("[BreastPump] Script entry loaded.");
         }
         catch (Exception exception)

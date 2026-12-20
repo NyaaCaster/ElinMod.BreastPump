@@ -17,7 +17,7 @@
 ```
 
 ## 物品信息
-- id：990008
+- id：nyaa_thing_breastpump
 - 名称：
     - 中文：榨乳机
     - 英文：Breast Pump

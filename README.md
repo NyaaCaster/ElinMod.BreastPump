@@ -14,12 +14,12 @@ BreastPump 为 Elin 家园增加自动产奶设备。将符合原版拘束条件
 
 ## 物品 ID
 
-榨乳机 ID 为 `990008`，可用于游戏控制台的物品生成命令。先启用作弊，再执行 `spawn 990008`。
+榨乳机 ID 为 `nyaa_thing_breastpump`，可用于游戏控制台的物品生成命令。先启用作弊，再执行 `spawn nyaa_thing_breastpump`。
 
 配方书是带有目标配方数据的书籍，不能通过生成榨乳机成品的命令获得。需要测试配方时，可在启用作弊后使用游戏内 C# 求值功能执行：
 
 ```csharp
-EClass.pc.AddThing(ThingGen.CreateRecipe("990008"));
+EClass.pc.AddThing(ThingGen.CreateRecipe("nyaa_thing_breastpump"));
 ```
 
 ## 配方材料
@@ -47,8 +47,15 @@ N = 2500 - floor(sqrt(繁殖期政策等级 × 100))
 
 ## 项目
 
-- Thing ID：`990008`
+- Thing ID：`nyaa_thing_breastpump`
 - Mod ID：`nyaacaster.breastpump`
 - 作者：NyaaCaster
 - 目标游戏版本：Elin `0.23.362.1`
 - 源码与发布记录：[NyaaCaster/ElinMod.BreastPump](https://github.com/NyaaCaster/ElinMod.BreastPump)
+
+## ID 迁移记录
+
+- 变更时间：2026-12-20
+- 原 ID：`990008`
+- 新 ID：`nyaa_thing_breastpump`
+- 迁移说明：已同步源表、贴图、本地化、配方引用和旧存档兼容迁移逻辑。旧存档中的物品卡片、配方书引用及已记录的配方 ID 会在加载时迁移到新 ID。
