@@ -141,9 +141,21 @@ internal static class BreastPumpSingleTargetPatch
 [HarmonyPatch(typeof(Card), nameof(Card.TryUnrestrain))]
 internal static class BreastPumpUnrestrainPatch
 {
-    private static void Prefix(Card __instance, out TraitBreastPump __state)
+    private static bool Prefix(Card __instance, bool force, out TraitBreastPump __state)
     {
-        __state = BreastPumpLogic.FindDeviceFor(__instance?.Chara);
+        Chara target = __instance?.Chara;
+        __state = target?.GetRestrainer() as TraitBreastPump
+            ?? BreastPumpLogic.FindDeviceFor(target);
+
+        // Chara.Tick calls TryUnrestrain() without force when a simulated
+        // character does not consume a turn. A BreastPump restraint must
+        // survive that automatic cleanup while the player is away.
+        if (!force && __state != null)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     private static void Postfix(Card __instance, TraitBreastPump __state)
