@@ -196,16 +196,19 @@ internal static class BreastPumpZoneActivationPatch
                 }
 
                 Chara target = BreastPumpLogic.FindChara(targetUid);
-                if (target == null || target.currentZone != EClass.pc.currentZone)
+                if (target == null || target.currentZone != EClass.pc.currentZone || !pump.owner.IsInstalled
+                    || pump.owner.pos == null || !pump.owner.pos.IsValid)
                 {
                     continue;
                 }
 
-                if (!target.isRestrained)
+                if (target.pos == null || !target.pos.Equals(pump.owner.pos.x, pump.owner.pos.z))
                 {
-                    target.isRestrained = true;
-                    Debug.Log("[BreastPump] Restored restraint after zone activation for UID " + target.uid + ".");
+                    target.MoveImmediate(pump.owner.pos, focus: false, cancelAI: true);
                 }
+
+                pump.Restrain(target);
+                Debug.Log("[BreastPump] Restored restraint and position after zone activation for UID " + target.uid + ".");
             }
         }
         catch (System.Exception exception)
