@@ -157,6 +157,42 @@ internal static class BreastPumpLogic
         return true;
     }
 
+    internal static void RestoreLinkedTargets(Zone zone, string reason)
+    {
+        if (zone?.map?.things == null)
+        {
+            return;
+        }
+
+        foreach (Thing thing in zone.map.things)
+        {
+            if (!(thing?.trait is TraitBreastPump pump) || pump.owner == null)
+            {
+                continue;
+            }
+
+            int targetUid = pump.owner.c_uidRefCard;
+            if (targetUid == 0 || !pump.owner.IsInstalled || pump.owner.pos == null || !pump.owner.pos.IsValid)
+            {
+                continue;
+            }
+
+            Chara target = FindChara(targetUid);
+            if (target == null || target.currentZone != zone)
+            {
+                continue;
+            }
+
+            if (target.pos == null || !target.pos.Equals(pump.owner.pos.x, pump.owner.pos.z))
+            {
+                target.MoveImmediate(pump.owner.pos, focus: false, cancelAI: true);
+            }
+
+            pump.Restrain(target);
+            Debug.Log("[BreastPump] Restored restraint and position after " + reason + " for UID " + target.uid + ".");
+        }
+    }
+
     internal static void Settle(FactionBranch branch, VirtualDate date)
     {
         if (branch?.owner == null || branch.owner != EClass._zone || !branch.owner.IsPCFaction
@@ -338,6 +374,22 @@ internal static class BreastPumpSettlementPatch
         catch (Exception exception)
         {
             Debug.LogError("[BreastPump] Hourly milk settlement failed: " + exception);
+        }
+    }
+}
+
+[HarmonyPatch(typeof(Zone), nameof(Zone.Simulate))]
+internal static class BreastPumpZoneSimulationPatch
+{
+    private static void Postfix(Zone __instance)
+    {
+        try
+        {
+            BreastPumpLogic.RestoreLinkedTargets(__instance, "zone simulation");
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError("[BreastPump] Failed to restore restraints after zone simulation: " + exception);
         }
     }
 }

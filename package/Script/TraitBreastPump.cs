@@ -177,39 +177,7 @@ internal static class BreastPumpZoneActivationPatch
     {
         try
         {
-            if (EClass._map?.things == null)
-            {
-                return;
-            }
-
-            foreach (Thing thing in EClass._map.things)
-            {
-                if (!(thing?.trait is TraitBreastPump pump) || pump.owner == null)
-                {
-                    continue;
-                }
-
-                int targetUid = pump.owner.c_uidRefCard;
-                if (targetUid == 0)
-                {
-                    continue;
-                }
-
-                Chara target = BreastPumpLogic.FindChara(targetUid);
-                if (target == null || target.currentZone != EClass.pc.currentZone || !pump.owner.IsInstalled
-                    || pump.owner.pos == null || !pump.owner.pos.IsValid)
-                {
-                    continue;
-                }
-
-                if (target.pos == null || !target.pos.Equals(pump.owner.pos.x, pump.owner.pos.z))
-                {
-                    target.MoveImmediate(pump.owner.pos, focus: false, cancelAI: true);
-                }
-
-                pump.Restrain(target);
-                Debug.Log("[BreastPump] Restored restraint and position after zone activation for UID " + target.uid + ".");
-            }
+            BreastPumpLogic.RestoreLinkedTargets(EClass.pc.currentZone, "zone activation");
         }
         catch (System.Exception exception)
         {
